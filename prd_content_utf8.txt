@@ -1,0 +1,294 @@
+﻿
+PRODUCT REQUIREMENTS DOCUMENT
+Smart Devices Brand - Interactive Landing Page
+Frontend Hackathon Competition  Version 1.0  April 2026
+Project Name
+Smart Devices Brand Landing Page
+Competition
+Frontend Hackathon
+Platform
+Web (Desktop-first, Mobile-responsive)
+Core Concept
+Convert custom animation videos into fully interactive web sections
+Architecture
+5 Sections: Intro  Product 1  Product 2  Product 3  Navigation Tab
+Version
+1.0 - Initial PRD
+Date
+April 10, 2026
+
+1. Project Overview
+This document defines the complete requirements for building a smart devices brand landing page for a frontend hackathon competition. The core mechanic of this project is video-driven animation: every section of the page is powered by a pre-produced video supplied by the team. The developer's role is NOT to create animations from scratch, but to faithfully embed, trigger, and synchronize these videos with scroll, hover, and click interactions to produce a seamless, high-end product showcase experience.
+Core Philosophy
+Each section = one video. The video IS the animation.
+Developer writes HTML/CSS/JS around the video - not inside it.
+Interactions (scroll, pause, play) are handled via JavaScript video API.
+Text overlays, CTAs, and UI chrome are layered on top of the video using absolute/fixed positioning.
+
+2. Goals & Success Criteria
+2.1 Primary Goals
+Showcase a premium smart devices brand through a scroll-driven, cinematic landing page.
+Convert 5 pre-made animation videos into interactive web sections without re-creating the animations in code.
+Demonstrate an interconnected product ecosystem (Product 1, Product 2, Product 3).
+Deliver a production-quality UI that wins a frontend hackathon.
+2.2 Success Criteria
+All 5 sections are scroll-triggered and play their respective videos smoothly.
+Page scores 90+ on Lighthouse Performance on desktop.
+No section requires the user to manually press play - all video playback is automated.
+Navigation tab is fixed/sticky and links to all sections accurately.
+Page is fully functional on Chrome, Firefox, and Safari.
+
+3. Recommended Tech Stack
+HTML/CSS/JS
+Vanilla or framework (React/Next.js preferred for performance)
+Video Handling
+HTML5 <video> tag with muted autoplay, or canvas-based for scroll-scrubbing
+Scroll Trigger
+GSAP ScrollTrigger or Intersection Observer API
+Animations (UI only)
+Framer Motion (if React) or CSS transitions for text overlays
+Fonts
+Inter or SF Pro Display (system-native or Google Fonts)
+Hosting / Demo
+Vercel, Netlify, or GitHub Pages
+Video Embedding Strategy (Choose One)
+Option A - Scroll-Scrubbing: Convert video to frames (use ffmpeg), use canvas + JS to draw frames based on scrollY position. Maximum control, best for cinematic Apple-style scroll.
+Option B - Autoplay on Scroll Enter: Use Intersection Observer; when section enters viewport, call video.play(). Simpler to implement, works well for all 5 sections.
+RECOMMENDED for Hackathon: Option B for Products 1-3 + Intro; Option A if time allows for the hero/intro section only.
+
+4. Page Structure & Section Specifications
+The landing page consists of exactly 5 sections in the following order. Each section maps directly to one video file provided by the team.
+
+SECTION 1
+
+4.1  Intro Section (Hero)
+Section ID: intro
+Video File: intro_animation.mp4 (supplied by team)
+Purpose: First impression. Sets brand tone, visual language, and emotional hook.
+Layout: Full viewport (100vw x 100vh). Video fills entire screen.
+Content Requirements
+Brand name / logo overlay - centered, fades in after video starts (0.5s delay).
+Tagline text - appears below logo, e.g. "Innovation. Reimagined."
+Scroll down indicator (animated chevron or dot) - bottom center.
+Optional: subtle dark gradient overlay (bottom 20%) for text readability.
+Video Behavior
+Autoplays on page load. Muted. Loop = false (plays once, then freezes on last frame).
+object-fit: cover - video always fills viewport regardless of screen ratio.
+No controls shown.
+Interaction
+Scrolling down triggers smooth transition into Section 2.
+Navigation tab appears after user scrolls past this section.
+
+SECTION 2
+
+4.2  Product 1 Section
+Section ID: product-1
+Video File: product1_animation.mp4 (supplied by team)
+Purpose: Deep-dive showcase of Product 1 - features, design highlights, key specs.
+Layout: Full viewport or min-height: 100vh. Video on one side, text content on the other (split layout) OR video as full-bleed background with text overlay.
+Content Requirements
+Product name - large, bold heading.
+3-5 feature highlights - appear as text chips or animated list items triggered by scroll.
+Short product tagline / description (1-2 sentences).
+CTA button - e.g. "Explore [Product 1]" or "Learn More" - outline style, links to product detail or ecosystem section.
+Optional: spec table (weight, battery, connectivity) as a side panel.
+Video Behavior
+Paused on page load. Plays when section enters viewport (Intersection Observer threshold: 0.3).
+Pauses when section exits viewport to save resources.
+Muted. Controls hidden. Loop = true during viewport stay.
+Interaction
+Feature highlights stagger-animate in (200ms each) when video starts playing.
+Hover on feature highlight: slight scale + color accent effect.
+
+SECTION 3
+
+4.3  Product 2 Section
+Section ID: product-2
+Video File: product2_animation.mp4 (supplied by team)
+Purpose: Showcase Product 2 - emphasize how it complements Product 1 (ecosystem angle).
+Layout: Mirror layout of Product 1 (alternate sides) for visual rhythm. Full-bleed video or side-by-side.
+Content Requirements
+Product name - large heading, consistent typography with Product 1.
+Ecosystem connection callout - e.g. "Works seamlessly with [Product 1]" badge or icon row.
+3-5 feature highlights - same stagger animation pattern as Product 1.
+CTA button - "Discover [Product 2]"
+Optional: "Perfect Pair" section showing Product 1 + Product 2 together (icon/image combo).
+Video Behavior
+Same as Product 1: paused until in-viewport, plays on enter, pauses on exit.
+If video has a defined `ecosystem reveal' moment, sync it with a scroll milestone using GSAP.
+Interaction
+Feature highlights use same stagger pattern for UX consistency.
+Ecosystem badge pulses once on entry (CSS animation).
+
+SECTION 4
+
+4.4  Product 3 Section
+Section ID: product-3
+Video File: product3_animation.mp4 (supplied by team)
+Purpose: Complete the ecosystem. Position Product 3 as the flagship or the connector device.
+Layout: Can break the split-layout pattern here for visual impact - consider full-bleed video + centered overlay for a grand finale feel.
+Content Requirements
+Product name - hero-scale heading (larger than Products 1 & 2 to signal flagship).
+Ecosystem summary row - show all 3 products as icons in a row: P1 + P2 + P3 = complete ecosystem.
+3-5 feature highlights.
+CTA button - primary style (filled), e.g. "Buy Now" or "Explore the Ecosystem".
+Brand tagline repeat - anchor the brand before the navigation tab.
+Video Behavior
+Same viewport trigger pattern.
+Consider ending the video on a hero freeze-frame that transitions into the navigation tab section.
+Interaction
+Ecosystem row icons animate in one-by-one (left to right) on entry.
+Primary CTA button has hover glow / scale effect.
+
+SECTION 5
+
+4.5  Navigation Tab Section (Footer Nav)
+Section ID: nav-tab
+Video File: nav_animation.mp4 (supplied by team)
+Purpose: Persistent navigation + final brand closing. Acts as the site's footer and nav hub.
+Layout: Fixed bottom bar OR full-section closing page with nav links. Video plays as background.
+Content Requirements
+Navigation links: Intro, Product 1, Product 2, Product 3, and any additional brand pages.
+Logo (small) on the left side of the nav bar.
+Social icons (right side): Instagram, X/Twitter, YouTube, LinkedIn.
+Copyright line: c 2026 [Brand Name]. All rights reserved.
+Optional: email newsletter input + Subscribe button.
+Video Behavior
+Video plays in a loop as a subtle ambient background (low opacity or heavily dimmed with overlay).
+Muted, autoplay, loop = true.
+Interaction
+Sticky nav bar (fixed to top or bottom) becomes visible after user scrolls past Intro.
+Active section highlight: nav link corresponding to current scroll position is highlighted.
+Smooth scroll behavior on nav link click (scroll-behavior: smooth or JS-based).
+
+5. Video Asset Specification Summary
+The following table summarizes all 5 video assets required. The team provides these files; the developer integrates them.
+
+Section
+Video Source
+Behavior / Integration
+Intro / Hero
+intro_animation.mp4
+Autoplay on load, muted, no loop, freeze last frame
+Product 1
+product1_animation.mp4
+Play on viewport enter, pause on exit, loop while visible
+Product 2
+product2_animation.mp4
+Play on viewport enter, pause on exit, loop while visible
+Product 3
+product3_animation.mp4
+Play on viewport enter, pause on exit, loop while visible
+Navigation Tab
+nav_animation.mp4
+Autoplay, loop, muted, dimmed as ambient background
+Video Technical Requirements
+Format: MP4 (H.264 codec). Provide WebM fallback if possible for Firefox optimization.
+Resolution: 1920x1080 minimum. 4K assets can be downsampled.
+All videos must be compressed for web. Target: under 15MB per video. Use Handbrake or ffmpeg.
+All videos must be pre-trimmed to their intended duration - no extra black frames at start or end.
+All videos must have no audio track (muted at source) to enable autoplay on all browsers.
+
+6. Global UI & Design Requirements
+6.1 Typography
+Primary Font
+Inter or SF Pro Display (Google Fonts or system font)
+Brand Heading
+700 weight, 48-72px, white or near-white on dark backgrounds
+Section Heading
+600 weight, 36-48px
+Body / Features
+400 weight, 16-18px, #CCCCCC on dark or #333333 on light
+CTA Buttons
+500-600 weight, 14-16px, uppercase or sentence case
+6.2 Color Palette
+Background (default)
+#000000 or #0A0A0A - dark, premium feel
+Primary Accent
+Brand blue or white - to be confirmed by team
+Text Primary
+#FFFFFF
+Text Secondary
+#AAAAAA
+CTA Button (primary)
+Solid white or brand color with dark text
+CTA Button (secondary)
+Outlined, white border, transparent fill
+6.3 Spacing & Layout
+Section min-height: 100vh.
+Content max-width: 1440px, centered with auto margins.
+Section padding: 80px vertical, 5% horizontal on desktop; 40px / 5% on mobile.
+Consistent 24px gap between feature highlight items.
+6.4 Responsive Behavior
+Desktop (1280px+): Full side-by-side layouts, large video.
+Tablet (768-1279px): Stack layout (video top, text below). Video height: 50vh.
+Mobile (< 768px): Full-width video, text beneath, CTA full width.
+Navigation tab collapses to hamburger icon on mobile.
+
+7. Scroll & Animation Specifications
+7.1 Scroll Behavior
+Use CSS scroll-behavior: smooth globally.
+Section snapping (optional): CSS scroll-snap-type: y mandatory on the page container. Each section is scroll-snap-align: start. Disable on mobile if performance is impacted.
+Navigation active state updates on scroll via Intersection Observer or GSAP ScrollTrigger.
+7.2 Text Overlay Animations
+Headings: fadeInUp - translateY(30px)  translateY(0), opacity 0  1, duration 0.6s.
+Feature highlights: staggered fadeInUp with 200ms delay between each item.
+CTA buttons: fade in last (after all feature highlights), 0.3s delay.
+All animations trigger once per scroll-in - do not repeat on scroll-out/in.
+7.3 Performance Rules
+Use will-change: transform on animated elements sparingly.
+Lazy-load all videos except the intro (which loads on page init).
+Use loading="lazy" on all non-hero video elements.
+Avoid simultaneous playback of more than 2 videos at once.
+
+8. Accessibility Requirements
+All videos must have aria-hidden="true" since they are decorative.
+All interactive elements (buttons, nav links) must be keyboard-focusable.
+Color contrast ratio: minimum 4.5:1 for all text on video backgrounds.
+Navigation links must have descriptive aria-label attributes.
+Reduce motion: @media (prefers-reduced-motion: reduce) - disable all video autoplay and CSS transitions. Show static poster image instead.
+
+9. Suggested File Structure
+/public/videos/
+intro_animation.mp4, product1_animation.mp4, product2_animation.mp4, product3_animation.mp4, nav_animation.mp4
+/public/images/
+logo.svg, product1_poster.jpg, product2_poster.jpg, product3_poster.jpg (poster frames for lazy load)
+/src/components/
+HeroSection.jsx, Product1Section.jsx, Product2Section.jsx, Product3Section.jsx, NavTab.jsx, VideoBackground.jsx
+/src/hooks/
+useIntersectionObserver.js, useVideoPlayback.js
+/src/styles/
+globals.css, animations.css, typography.css
+index.html / page.jsx
+Root page: imports all 5 sections in order
+
+10. Out of Scope (Hackathon Exclusions)
+Backend / database integration - all content is static.
+User authentication or accounts.
+E-commerce / cart / checkout functionality.
+Creating or editing any animation videos - videos are provided as-is.
+Multi-language / i18n support.
+CMS integration.
+
+11. Hackathon Deliverable Checklist
+√ Intro Section
+Hero video plays on load, brand name + tagline overlay visible
+√ Product 1 Section
+Video triggers on scroll, 3+ feature highlights animated, CTA present
+√ Product 2 Section
+Video triggers on scroll, ecosystem badge visible, CTA present
+√ Product 3 Section
+Video triggers on scroll, ecosystem row (P1+P2+P3), primary CTA present
+√ Navigation Tab
+Sticky nav with smooth scroll links, social icons, copyright
+√ Responsive
+Works on 375px, 768px, 1280px+ screen widths
+√ Performance
+Lighthouse ≥90 on desktop, videos lazy-loaded
+√ Accessibility
+prefers-reduced-motion respected, keyboard navigation works
+√ Browser Support
+Chrome, Firefox, Safari - all functional
+
+End of PRD - Smart Devices Brand Landing Page
+For questions or clarifications, reference this document version 1.0  April 2026
